@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Office Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <h1>Home Office Monitor</h1>
+      <span id="last-refresh" class="subtitle"></span>
+    </div>
+    <div class="header-right">
+      <label for="date-picker">Data:</label>
+      <input type="date" id="date-picker" />
+      <button id="btn-refresh" onclick="loadData()">↻ Atualizar</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="summary-cards">
+      <div class="card" id="card-total">
+        <span class="card-value" id="total-count">—</span>
+        <span class="card-label">Funcionários</span>
+      </div>
+      <div class="card green" id="card-online">
+        <span class="card-value" id="online-count">—</span>
+        <span class="card-label">Online agora</span>
+      </div>
+      <div class="card yellow" id="card-idle">
+        <span class="card-value" id="idle-count">—</span>
+        <span class="card-label">Ocioso</span>
+      </div>
+      <div class="card gray" id="card-offline">
+        <span class="card-value" id="offline-count">—</span>
+        <span class="card-label">Desconectado</span>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table id="main-table">
+        <thead>
+          <tr>
+            <th>Funcionário</th>
+            <th>Status</th>
+            <th>Início</th>
+            <th>Último registro</th>
+            <th>Tempo ativo</th>
+            <th>Tempo ocioso</th>
+            <th>Aproveitamento</th>
+            <th>Top aplicativos</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <tr><td colspan="8" class="empty">Carregando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <span>Atualiza automaticamente a cada 60s</span>
+  </footer>
+
+  <!-- Firebase config — edite apenas este arquivo -->
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
